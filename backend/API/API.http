@@ -1,6 +1,29 @@
-@API_HostAddress = http://localhost:5292
+@API_HostAddress = http://localhost:5080
 
-GET {{API_HostAddress}}/weatherforecast/
+GET {{API_HostAddress}}/api/Employee/getEmployee
 Accept: application/json
 
 ###
+
+POST {{API_HostAddress}}/api/Employee/addEmployee
+Content-Type: application/json
+
+{ "name": "Hina Malik", "position": "UI Designer" }
+
+###
+
+PUT {{API_HostAddress}}/api/Employee/updateEmployee/5
+Content-Type: application/json
+
+{ "name": "Hina Malik", "position": "Senior UI Designer" }
+
+###
+
+DELETE {{API_HostAddress}}/api/Employee/deleteEmployee/5
+
+###
+
+POST {{API_HostAddress}}/api/Employee/addEmployee
+Content-Type: application/json
+
+{ "name": "", "position": "Intern" }
