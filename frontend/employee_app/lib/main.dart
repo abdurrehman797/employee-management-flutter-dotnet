@@ -1,54 +1,22 @@
 import 'package:flutter/material.dart';
 
-import 'business_logic/employee_controller.dart';
+import 'ui/employee_list_page.dart';
 
-void main() => runApp(const SmokeTestApp());
+void main() => runApp(const EmployeeApp());
 
-class SmokeTestApp extends StatefulWidget {
-  const SmokeTestApp({super.key});
-
-  @override
-  State<SmokeTestApp> createState() => _SmokeTestAppState();
-}
-
-class _SmokeTestAppState extends State<SmokeTestApp> {
-  final EmployeeController _controller = EmployeeController();
-
-  @override
-  void initState() {
-    super.initState();
-    _controller.loadEmployees();
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
+class EmployeeApp extends StatelessWidget {
+  const EmployeeApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: Scaffold(
-        appBar: AppBar(title: const Text('Layer smoke test')),
-        body: ListenableBuilder(
-          listenable: _controller,
-          builder: (context, _) {
-            if (_controller.isLoading) {
-              return const Center(child: CircularProgressIndicator());
-            }
-            if (_controller.error != null) {
-              return Center(child: Text(_controller.error!));
-            }
-            return ListView(
-              children: [
-                for (final e in _controller.employees)
-                  ListTile(title: Text(e.name), subtitle: Text(e.position)),
-              ],
-            );
-          },
-        ),
+      title: 'Employee Management',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
+        useMaterial3: true,
       ),
+      home: const EmployeeListPage(),
     );
   }
 }
