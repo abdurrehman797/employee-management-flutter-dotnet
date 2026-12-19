@@ -12,10 +12,25 @@ class EmployeeController extends ChangeNotifier {
   List<Employee> _employees = [];
   bool _isLoading = false;
   String? _error;
+  String _query = '';
 
   List<Employee> get employees => List.unmodifiable(_employees);
   bool get isLoading => _isLoading;
   String? get error => _error;
+  List<Employee> get filteredEmployees {
+  final q = _query.trim().toLowerCase();
+  if (q.isEmpty) return employees;
+  return _employees
+      .where((e) =>
+          e.name.toLowerCase().contains(q) ||
+          e.position.toLowerCase().contains(q))
+      .toList();
+  }
+
+  void setSearchQuery(String query) {
+    _query = query;
+    notifyListeners();
+  }
 
   Future<void> loadEmployees() async {
     _isLoading = true;

@@ -112,6 +112,23 @@ class _EmployeeListPageState extends State<EmployeeListPage> {
         builder: (context, _) => Column(
           children: [
             if (_controller.isLoading) const LinearProgressIndicator(),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 700),
+                  child: TextField(
+                    onChanged: _controller.setSearchQuery,
+                    decoration: const InputDecoration(
+                      prefixIcon: Icon(Icons.search),
+                      hintText: 'Search by name or position',
+                      border: OutlineInputBorder(),
+                      isDense: true,
+                    ),
+                  ),
+                ),
+              ),
+            ),
             Expanded(child: _buildContent()),
           ],
         ),
@@ -149,16 +166,21 @@ class _EmployeeListPageState extends State<EmployeeListPage> {
         child: Text('No employees yet. Tap "Add employee" to create one.'),
       );
     }
+    
+    final visible = _controller.filteredEmployees;
+    if (visible.isEmpty) {
+      return const Center(child: Text('No employees match your search.'));
+    }
 
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 700),
         child: ListView.separated(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
-          itemCount: employees.length,
+          itemCount: visible.length,
           separatorBuilder: (_, _) => const SizedBox(height: 8),
           itemBuilder: (context, index) {
-            final employee = employees[index];
+            final employee = visible[index];
             return Card(
               margin: EdgeInsets.zero,
               child: ListTile(
